@@ -4,6 +4,12 @@ Application Ruby on Rails. On note une mesure par jour ; l’application trace l
 
 ![Le tableau de bord](docs/carnet.png)
 
+## Voir le site
+
+**[pesee-demo.onrender.com](https://pesee-demo.onrender.com)**
+
+Un clic sur « Ouvrir la démonstration » crée un carnet d’exemple, sans inscription. Après une période sans visite, le premier chargement prend environ une minute.
+
 ## Fonctionnalités
 
 - **Tableau de bord** : poids moyen, évolution sur 30 jours, pas de la semaine et régularité
