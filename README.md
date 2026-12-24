@@ -61,3 +61,7 @@ Ils couvrent les moyennes, les saisies refusées, l’import, la séparation ent
 Les notes prises pendant le cours de Ruby sont dans [docs/notes-de-cours.md](docs/notes-de-cours.md).
 
 Photo [Unsplash](https://unsplash.com/license), icônes [Lucide](https://lucide.dev) (ISC), police Schibsted Grotesk (OFL).
+
+## À faire
+
+- Passer à Rails 8 : la version 7.2 utilisée ici n'est plus maintenue depuis août 2026.

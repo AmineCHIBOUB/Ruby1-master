@@ -14,7 +14,8 @@ jobs:
           bundler-cache: true
           working-directory: src
       - run: bin/rails db:test:prepare test
-      - run: bin/brakeman --no-pager
+      # Rails 7.2 n'est plus maintenu depuis août 2026 : montée de version à prévoir (voir README)
+      - run: bin/brakeman --no-pager --except EOLRails
       - run: bin/rubocop
   image:
     runs-on: ubuntu-24.04
