@@ -1,0 +1,24 @@
+name: Tests
+on: [push, pull_request]
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: 3.4.1
+          bundler-cache: true
+          working-directory: src
+      - run: bin/rails db:test:prepare test
+      # Rails 7.2 n'est plus maintenu depuis août 2026 : montée de version à prévoir (voir README)
+      - run: bin/brakeman --no-pager --except EOLRails
+      - run: bin/rubocop
+  image:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t pesee .

@@ -1,0 +1,12 @@
+<%= form_with model: weight_entry, class: "mesure" do |form| %>
+  <%= render "shared/erreurs", objet: weight_entry %>
+  <div><%= form.label :weight, "Poids en kg" %>
+    <%= form.text_field :weight, inputmode: "decimal", value: weight_entry.weight && number_with_precision(weight_entry.weight, precision: 1), required: true, autocomplete: "off" %></div>
+  <div><%= form.label :steps, "Pas" %>
+    <%= form.number_field :steps, min: 0, max: 200_000, step: 1 %></div>
+  <div><%= form.label :date, "Jour" %>
+    <%= form.date_field :date, max: Date.current, required: true %></div>
+  <div class="large"><%= form.label :note, "Note" %>
+    <%= form.text_field :note, maxlength: 200, autocomplete: "off", placeholder: "Voyage, reprise du sport" %></div>
+  <%= form.button "Enregistrer", type: "submit", class: "bouton fort", name: nil %>
+<% end %>

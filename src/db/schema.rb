@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2025_02_15_184319) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_24_150000) do
   create_table "users", force: :cascade do |t|
     t.string "email", default: "", null: false
     t.string "encrypted_password", default: "", null: false
@@ -19,18 +19,20 @@ ActiveRecord::Schema[7.2].define(version: 2025_02_15_184319) do
     t.datetime "remember_created_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "step_goal", default: 8000, null: false
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
   create_table "weight_entries", force: :cascade do |t|
-    t.decimal "weight"
-    t.date "date"
+    t.decimal "weight", null: false
+    t.date "date", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "user_id", null: false
     t.integer "steps"
-    t.index ["user_id"], name: "index_weight_entries_on_user_id"
+    t.string "note"
+    t.index ["user_id", "date"], name: "index_weight_entries_on_user_id_and_date", unique: true
   end
 
   add_foreign_key "weight_entries", "users"

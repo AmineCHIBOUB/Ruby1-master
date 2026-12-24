@@ -1,26 +1,20 @@
-# Utiliser l'image officielle Ruby
-FROM ruby:3.4
+FROM ruby:3.4.1-slim AS base
+WORKDIR /rails
+ENV RAILS_ENV=production BUNDLE_DEPLOYMENT=1 BUNDLE_PATH=/usr/local/bundle BUNDLE_WITHOUT=development:test
 
-# Installer des dépendances système
-RUN apt-get update -qq && apt-get install -y build-essential nodejs npm
-
-# Définir le répertoire de travail
-WORKDIR /app  
-
-# Copier les fichiers Gemfile et Gemfile.lock
+FROM base AS construction
+RUN apt-get update -qq && apt-get install --no-install-recommends -y build-essential git pkg-config libyaml-dev
 COPY src/Gemfile src/Gemfile.lock ./
-
-# Installer les dépendances Ruby (gemmes)
 RUN bundle install
-
-# Copier tout le code Rails
 COPY src/ ./
+RUN SECRET_KEY_BASE_DUMMY=1 ./bin/rails assets:precompile
 
-# Ajout yarn au system
-RUN npm install --global yarn
-
-# Exposer le port du serveur Rails
+FROM base
+COPY --from=construction /usr/local/bundle /usr/local/bundle
+COPY --from=construction /rails /rails
+RUN useradd --system --create-home rails && mkdir -p log storage tmp && chown -R rails db log storage tmp
+USER rails
+# prépare la base avant de lancer le serveur
+ENTRYPOINT ["/rails/bin/docker-entrypoint"]
 EXPOSE 3000
-
-# Entrée par défaut
-CMD ["rails", "server", "-b", "0.0.0.0"]
+CMD ["./bin/rails", "server", "-b", "0.0.0.0"]

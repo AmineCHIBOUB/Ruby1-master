@@ -1,9 +1,11 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
-
-one:
-  weight: 9.99
+mesure_alice:
+  user: alice
+  weight: 61.5
   date: 2025-01-23
+  steps: 8000
 
-two:
-  weight: 9.99
+mesure_bruno:
+  user: bruno
+  weight: 82.5
   date: 2025-01-23
+  steps: 5000

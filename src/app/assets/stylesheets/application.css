@@ -1,15 +1,75 @@
-/*
- * This is a manifest file that'll be compiled into application.css, which will include all the files
- * listed below.
- *
- * Any CSS (and SCSS, if configured) file within this directory, lib/assets/stylesheets, or any plugin's
- * vendor/assets/stylesheets directory can be referenced here using a relative path.
- *
- * You're free to add application-wide styles to this file and they'll appear at the bottom of the
- * compiled file so the styles you add here take precedence over styles defined in any other CSS
- * files in this directory. Styles in this file should be added after the last require_* statement.
- * It is generally better to create a new file per style scope.
- *
- *= require_tree .
- *= require_self
- */
+@font-face { font-family: Schibsted; src: url(/polices/texte.woff2) format("woff2"); font-weight: 400 900; font-display: swap }
+
+/* vert forêt pour agir et marcher, lumière du matin pour le poids */
+:root {
+  --fond: #F4F6F3; --surface: #fff; --creux: #EAEEE9; --texte: #14241C; --doux: #5A6A61; --trait: #DDE3DC; --bord: #87968D;
+  --vert: #17643F; --sur-vert: #fff; --vert-1: #D5E8DB; --vert-2: #8FC3A4; --vert-3: #17643F; --soleil: #E09A12; --soleil-doux: #FDF1D6; --foret: #10261C;
+  --rouge: #B3261E; --rouge-fond: #FCE3E1; --ombre: 0 14px 44px rgb(16 38 28 / .18); color-scheme: light }
+:root[data-theme=sombre] {
+  --fond: #0D1712; --surface: #15221B; --creux: #1F2F26; --texte: #EDF4EF; --doux: #A2B4A9; --trait: #26382E; --bord: #6B7F74;
+  --vert: #7FD3A2; --sur-vert: #0B2015; --vert-1: #1E4631; --vert-2: #3D8A60; --vert-3: #7FD3A2; --soleil: #F5B83D; --soleil-doux: #3A2F12; --foret: #0A130E;
+  --rouge: #FFA29A; --rouge-fond: #4A2220; --ombre: 0 14px 44px rgb(0 0 0 / .5); color-scheme: dark }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--fond); color: var(--texte); font: 15.5px/1.5 Schibsted, system-ui, sans-serif }
+h1, h2, p, figure { margin: 0 } ul, ol { list-style: none; margin: 0; padding: 0 } em { font-style: normal }
+h1 { font-size: 1.95rem; line-height: 1.12; letter-spacing: -.028em; font-weight: 700 }
+h2 { font-size: 1.12rem; font-weight: 680; letter-spacing: -.012em }
+small { color: var(--doux); font-size: .88rem } a { color: inherit; text-underline-offset: 3px } strong { font-weight: 660 }
+:focus-visible { outline: 2px solid var(--soleil); outline-offset: 2px } [hidden] { display: none !important }
+.masque { position: absolute; width: 1px !important; height: 1px; overflow: hidden; clip-path: inset(50%); padding: 0 !important; min-height: 0 !important }
+.ico { width: 19px; height: 19px; flex: none }
+.bouton { font: inherit; font-size: .95rem; font-weight: 620; line-height: 1.2; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 9px 17px; border: 1px solid var(--trait); border-radius: 10px; background: var(--surface); color: var(--texte); cursor: pointer; text-decoration: none; white-space: nowrap }
+.bouton:hover { border-color: var(--bord) } .bouton:has(:focus-visible) { outline: 2px solid var(--soleil); outline-offset: 2px }
+.fort { background: var(--vert); border-color: var(--vert); color: var(--sur-vert) } .fort:hover { filter: brightness(1.12); border-color: var(--vert) }
+.danger { background: var(--rouge); border-color: var(--rouge); color: var(--surface) }
+.icone { display: inline-grid; place-items: center; width: 38px; height: 38px; border: 0; border-radius: 10px; background: none; color: var(--doux); cursor: pointer } .icone:hover { background: var(--creux); color: var(--texte) }
+label { font-weight: 600; font-size: .93rem }
+input:not([type=checkbox]) { font: inherit; color: inherit; width: 100%; min-height: 44px; padding: 9px 13px; border: 1px solid var(--bord); border-radius: 10px; background: var(--surface) }
+input:focus { outline: 3px solid color-mix(in srgb, var(--soleil) 40%, transparent); border-color: var(--soleil) }
+.message, .erreurs { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 11px; font-weight: 600; margin-bottom: 18px; background: var(--vert-1); color: var(--texte) }
+.alerte, .erreurs { background: var(--rouge-fond); color: var(--rouge) } .erreurs { flex-direction: column; align-items: flex-start; gap: 3px; grid-column: 1 / -1; margin: 0 }
+.demo { padding: 9px 16px; border-radius: 10px; font-size: .9rem; text-align: center; background: var(--soleil-doux); margin-bottom: 20px }
+.note { color: var(--doux); font-size: .9rem }
+.marque { display: inline-flex; align-items: center; gap: 10px; font-size: 1.12rem; font-weight: 750; letter-spacing: -.02em; text-decoration: none } .marque svg { width: 32px; height: 32px }
+
+.application { display: grid; grid-template-columns: 236px minmax(0, 1fr); min-height: 100vh } .application main { max-width: 1240px; width: 100%; padding: 28px 34px 70px }
+.lateral { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: 24px; padding: 20px 12px 14px; background: var(--foret); color: #fff } .lateral .marque { padding: 0 10px }
+.lateral nav { flex: 1; display: grid; gap: 3px; align-content: start } .pied { display: grid; gap: 3px; border-top: 1px solid rgb(255 255 255 / .14); padding-top: 12px }
+.lateral nav a, .pied button { display: flex; align-items: center; gap: 12px; width: 100%; font: inherit; font-weight: 550; padding: 10px 12px; border: 0; border-radius: 10px; background: none; color: #B9CBC0; text-decoration: none; cursor: pointer; text-align: left }
+.lateral nav a:hover, .pied button:hover { background: rgb(255 255 255 / .08); color: #fff } .lateral nav [aria-current] { background: #F5B83D; color: #14241C } .lateral nav [aria-current]:hover { background: #F5B83D; color: #14241C }
+.titre { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px; margin-bottom: 24px } .titre p { color: var(--doux); margin-top: 5px } .titre p::first-letter { text-transform: uppercase } .actions { display: flex; flex-wrap: wrap; gap: 10px }
+.bloc { background: var(--surface); border: 1px solid var(--trait); border-radius: 16px; padding: 20px 22px; margin-bottom: 18px; min-width: 0 }
+.bloc > header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px } .bloc h2 { display: flex; align-items: center; gap: 9px } .saisie h2 .ico { color: var(--vert) }
+.vide { display: grid; justify-items: center; gap: 12px; text-align: center; color: var(--doux); padding: 40px 20px } .vide p { max-width: 30em } .vide .ico { width: 30px; height: 30px }
+.mesure { display: grid; grid-template-columns: 1fr 1fr 1fr 2fr auto; gap: 14px; align-items: end } .mesure input { margin-top: 6px } .mesure .fort { min-height: 44px }
+details { margin-top: 14px } summary { cursor: pointer; color: var(--doux); font-weight: 550 } details .mesure { margin-top: 16px }
+.chiffres { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--surface); border: 1px solid var(--trait); border-radius: 16px; margin-bottom: 18px; overflow: hidden } .chiffres > div { display: grid; gap: 4px; padding: 18px 22px; border-left: 1px solid var(--trait); margin-left: -1px }
+.chiffres span, .chiffres em { color: var(--doux) } .chiffres span { font-weight: 550 } .chiffres em { font-size: .89rem } .chiffres strong { font-size: 2.1rem; line-height: 1.12; font-weight: 700; letter-spacing: -.038em } .chiffres small { font-size: 1.05rem; letter-spacing: 0; font-weight: 500 }
+.segments { display: inline-flex; gap: 2px; padding: 3px; background: var(--creux); border-radius: 12px } .segments a { padding: 7px 14px; border-radius: 9px; text-decoration: none; font-weight: 600; font-size: .92rem; color: var(--doux) } .segments [aria-current] { background: var(--surface); color: var(--texte); box-shadow: 0 1px 3px rgb(16 38 28 / .16) }
+.courbe { position: relative } .courbe svg { display: block; width: 100%; touch-action: pan-y } .courbe line { stroke: var(--trait); stroke-width: 1.5 } .courbe text { font-size: 14px; fill: var(--doux) }
+.courbe polygon { fill: color-mix(in srgb, var(--soleil) 13%, transparent) } .courbe polyline { fill: none; stroke: var(--soleil); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; pointer-events: none } .courbe circle { fill: color-mix(in srgb, var(--texte) 34%, var(--surface)) } .courbe .actif { fill: var(--texte); r: 7px }
+.bulle { position: absolute; transform: translate(-50%, calc(-100% - 12px)); background: var(--foret); color: #fff; font-size: .88rem; font-weight: 550; padding: 8px 13px; border-radius: 9px; max-width: 280px; pointer-events: none; box-shadow: var(--ombre) }
+figcaption, .legende { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; font-size: .88rem; color: var(--doux); margin-top: 8px } figcaption span::before { content: ""; display: inline-block; margin-right: 8px; vertical-align: middle; border-radius: 9px } .cle-ligne::before { width: 20px; height: 4px; background: var(--soleil) } .cle-point::before { width: 8px; height: 8px; background: color-mix(in srgb, var(--texte) 34%, var(--surface)) }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 18px } .duo .bloc { display: flex; flex-direction: column }
+.barres { position: relative; display: flex; gap: 7px; height: 210px } .barres li:not(.objectif) { flex: 1; display: flex; flex-direction: column; gap: 6px; text-align: center; min-width: 0 } .barres small { font-size: .78rem; line-height: 1.25; height: 34px } .colonne { flex: 1; display: flex; align-items: flex-end } .colonne i { width: 100%; background: var(--vert-2); border-radius: 5px 5px 2px 2px } .colonne .atteint { background: var(--vert-3) }
+.objectif { position: absolute; left: 0; right: 0; bottom: calc(40px + (100% - 40px) * var(--niveau)); border-top: 2px dashed var(--bord); pointer-events: none }
+.ligne { display: flex; align-items: center; gap: 10px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--trait) } .ligne label { margin-right: auto } .ligne input:not([type=hidden]) { width: 110px }
+.calendrier { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 5px; margin: auto 0 } .calendrier div { display: grid; gap: 5px; align-content: start } .calendrier i { aspect-ratio: 1 } .calendrier i, .legende i { display: block; border-radius: 4px; background: var(--creux) } .legende { gap: 6px; margin-top: 20px } .legende i { width: 14px; height: 14px }
+.calendrier .n, .legende .n { box-shadow: inset 0 0 0 1px var(--trait); background: none } .n0 { background: var(--creux) !important } .n1 { background: var(--vert-1) !important } .n2 { background: var(--vert-2) !important } .n3 { background: var(--vert-3) !important }
+.plein { padding: 0; overflow: hidden } .plein > header { padding: 15px 20px; margin: 0; border-bottom: 1px solid var(--trait) } table { width: 100%; border-collapse: collapse; table-layout: fixed } th { text-align: left; font-size: .86rem; font-weight: 580; color: var(--doux) } th, td { padding: 10px 20px; border-bottom: 1px solid var(--trait) } tr:last-child td { border: 0 } tbody tr:hover { background: color-mix(in srgb, var(--creux) 50%, transparent) } .n { text-align: right } th:nth-child(1) { width: 22% } th:nth-child(2), th:nth-child(3) { width: 15% } th:nth-child(5) { width: 130px } .mot { color: var(--doux) } .boutons { text-align: right; white-space: nowrap } .boutons form { display: inline }
+.compte { display: grid; gap: 7px; max-width: 440px } .compte input:not([type=checkbox]) { margin-bottom: 11px } .compte .bouton { justify-self: start } .case { display: flex; align-items: center; gap: 9px; font-weight: 500; margin-bottom: 12px } .case input { width: 18px; height: 18px; accent-color: var(--vert) } .bloc > h2 { margin-bottom: 8px } .bloc > p { margin-bottom: 16px } .saisie > p { margin: 0 }
+dialog { width: min(440px, calc(100vw - 28px)); padding: 24px; border: 0; border-radius: 18px; background: var(--surface); color: var(--texte); box-shadow: var(--ombre) } dialog::backdrop { background: rgb(8 18 12 / .55) } dialog .actions { justify-content: flex-end; margin-top: 22px }
+
+.public main { display: grid; grid-template-columns: 5fr 7fr; min-height: 100vh; background: var(--surface) } .cote { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding: 32px clamp(24px, 5vw, 72px) } .cote > div { max-width: 430px; display: grid; gap: 18px; width: 100% } .cote h1 { font-size: 2.2rem } .cote > div > p { color: var(--doux) } .cote .fort { min-height: 50px; width: 100% }
+.paysage { background: #10261C url("https://images.unsplash.com/photo-1758438919146-f3f59a6d2544?auto=format&q=75&w=1700&h=1500&fit=crop&crop=focalpoint&fp-x=.5&fp-y=.6") 50% 70% / cover; color: #fff; padding: clamp(32px, 5vw, 72px) } .paysage h2 { font-size: clamp(2rem, 3.8vw, 3.5rem); line-height: 1.05; letter-spacing: -.04em; max-width: 8em; text-wrap: balance; text-shadow: 0 2px 30px rgb(8 18 12 / .7) }
+
+@media (max-width: 1080px) { .mesure { grid-template-columns: repeat(3, 1fr) } .mesure .large { grid-column: span 2 } .duo { grid-template-columns: minmax(0, 1fr); gap: 0 } }
+@media (max-width: 820px) {
+  .application { grid-template-columns: minmax(0, 1fr) } .application main { padding: 16px 14px 100px } .lateral { position: fixed; inset: auto 0 0; height: auto; z-index: 9; flex-direction: row; gap: 4px; padding: 6px } .lateral .marque { display: none } .lateral nav { grid-auto-flow: column; grid-auto-columns: 1fr } .pied { display: flex; border: 0; padding: 0 } .lateral nav a, .pied button { flex-direction: column; gap: 3px; font-size: .72rem; padding: 7px 6px; text-align: center } .pied span { max-width: 74px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+  .chiffres { grid-template-columns: 1fr 1fr } .chiffres > div { border-top: 1px solid var(--trait); margin-top: -1px; padding: 14px 16px } .chiffres strong { font-size: 1.65rem } .bloc { padding: 16px } .plein { padding: 0 } .courbe text { font-size: 28px } .courbe polyline { stroke-width: 7 } .courbe circle { r: 6px }
+  thead { display: none } table, tbody { display: block } tr { display: grid; grid-template-columns: 1fr auto auto; gap: 0 12px; align-items: center; padding: 9px 14px; border-bottom: 1px solid var(--trait) } td { padding: 0; border: 0 } .boutons { grid-area: 1 / 3 / span 2 } tr .n:nth-child(3) { grid-area: 2 / 2; font-size: .87rem; color: var(--doux) } .mot { grid-area: 2 / 1; font-size: .87rem }
+  .public main { grid-template-columns: 1fr } .paysage { display: none }
+}
+@media (max-width: 520px) { .mesure { grid-template-columns: 1fr 1fr } .barres { gap: 4px } .barres small { font-size: .68rem } .calendrier, .calendrier div { gap: 3px } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }
+@media print { .lateral, .saisie, .actions { display: none } .application { display: block } }

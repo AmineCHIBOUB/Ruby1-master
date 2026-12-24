@@ -1,0 +1,14 @@
+# deploiement gratuit de la demonstration sur Render (New > Blueprint)
+services:
+  - type: web
+    name: pesee-demo
+    runtime: docker
+    plan: free
+    healthCheckPath: /up
+    envVars:
+      - key: DEMO
+        value: "true"
+      - key: PORT
+        value: 3000
+      - key: SECRET_KEY_BASE
+        generateValue: true

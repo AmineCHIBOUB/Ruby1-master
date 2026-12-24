@@ -1,0 +1,63 @@
+<div class="titre">
+  <div><h1>Tableau de bord</h1><p><%= l Date.current, format: "%A %-d %B %Y" %></p></div>
+</div>
+
+<section class="bloc saisie">
+  <% if @du_jour && @weight_entry.errors.none? %>
+    <header><h2><%= icone "circle-check" %>Mesure du jour notée</h2><%= link_to "Modifier", edit_weight_entry_path(@du_jour) %></header>
+    <p><strong><%= kilos(@du_jour.weight) %></strong><% if @du_jour.steps %>, <%= number_with_delimiter(@du_jour.steps) %> pas<% end %><% if @du_jour.note.present? %>. <%= @du_jour.note %><% end %></p>
+    <details><summary>Noter un autre jour</summary><%= render "weight_entries/form", weight_entry: @weight_entry %></details>
+  <% else %>
+    <header><h2>Noter une mesure</h2></header>
+    <%= render "weight_entries/form", weight_entry: @weight_entry %>
+  <% end %>
+</section>
+
+<% unless @courbe.vide? && @mois.vide? && !current_user.weight_entries.exists? %>
+  <div class="chiffres">
+    <div><span>Poids moyen</span><strong><%= @mois.vide? ? "–" : kilos(@mois.moyenne) %></strong><em>sur 7 jours de mesure</em></div>
+    <div><span>Sur 30 jours</span><strong><%= @mois.vide? ? "–" : ecart(@mois.evolution) %></strong><em>évolution de la moyenne</em></div>
+    <div><span>Pas par jour</span><strong><%= @marche.moyenne ? number_with_delimiter(@marche.moyenne) : "–" %></strong><em>moyenne de la semaine</em></div>
+    <div><span>Régularité</span><strong><%= @regularite %><small> sur 30</small></strong><em>jours notés</em></div>
+  </div>
+
+  <section class="bloc">
+    <header><h2>Poids</h2>
+      <nav class="segments" aria-label="Période">
+        <% TableauDeBord::PERIODES.each do |valeur, nom| %><%= link_to nom, root_path(periode: valeur), "aria-current": (valeur == @periode ? "true" : nil) %><% end %>
+      </nav></header>
+    <% if @courbe.vide? %><p class="vide">Aucune mesure sur cette période.</p><% else %>
+      <figure class="courbe" data-courbe>
+        <svg viewBox="-46 -14 1062 412" role="img" aria-label="Poids du <%= l @courbe.points.first.mesure.date, format: :long %> au <%= l @courbe.points.last.mesure.date, format: :long %>, moyenne actuelle <%= kilos(@courbe.moyenne) %>">
+          <% @courbe.graduations.each do |valeur, y| %><line x1="0" x2="1000" y1="<%= y %>" y2="<%= y %>"/><text x="-12" y="<%= y + 5 %>" text-anchor="end"><%= valeur %></text><% end %>
+          <% @courbe.mois.each do |date, x| %><text x="<%= x %>" y="388"><%= l date, format: "%b" %></text><% end %>
+          <polygon points="0,360 <%= @courbe.ligne %> <%= @courbe.points.last.x %>,360"/>
+          <% @courbe.points.each do |point| %><circle cx="<%= point.x %>" cy="<%= point.y %>" r="3.5" data-texte="<%= l point.mesure.date, format: :long %> : <%= kilos(point.mesure.weight) %>, moyenne <%= kilos(point.moyenne) %><%= ". #{point.mesure.note}" if point.mesure.note.present? %>"/><% end %>
+          <polyline points="<%= @courbe.ligne %>"/>
+        </svg>
+        <output class="bulle" hidden></output>
+        <figcaption><span class="cle-ligne">Moyenne sur 7 jours</span><span class="cle-point">Mesure du jour</span></figcaption>
+      </figure>
+    <% end %>
+  </section>
+
+  <div class="duo">
+    <section class="bloc">
+      <header><h2>Pas des 14 derniers jours</h2><small>objectif atteint <%= pluralize_fr(@marche.objectifs_atteints, "jour") %></small></header>
+      <ol class="barres">
+        <% @marche.quinzaine.each do |jour| %>
+          <li title="<%= l jour.date, format: :long %> : <%= jour.pas ? "#{number_with_delimiter(jour.pas)} pas" : "non noté" %>"><span class="colonne"><i class="<%= "atteint" if jour.niveau == 3 %>" style="height: <%= jour.pas ? (100.0 * jour.pas / @marche.maximum).round(1) : 0 %>%"></i></span><small><%= l(jour.date, format: "%a").first.upcase %><br><%= jour.date.day %></small></li>
+        <% end %>
+        <li class="objectif" style="--niveau: <%= (@marche.objectif.to_f / @marche.maximum).round(3) %>" aria-hidden="true"></li>
+      </ol>
+      <%= form_with model: current_user, url: objectif_path, method: :patch, scope: :user, class: "ligne" do |form| %>
+        <%= form.label :step_goal, "Objectif par jour" %><%= form.number_field :step_goal, min: 1000, max: 50_000, step: 500 %><%= form.button "Changer", type: "submit", class: "bouton", name: nil %>
+      <% end %>
+    </section>
+    <section class="bloc">
+      <header><h2>Calendrier d’activité</h2><small><%= Marche::SEMAINES %> semaines</small></header>
+      <div class="calendrier"><% @marche.calendrier.each do |semaine| %><div><% semaine.each do |jour| %><i class="n<%= jour.niveau %>" title="<%= l jour.date, format: :long %> : <%= jour.pas ? "#{number_with_delimiter(jour.pas)} pas" : "non noté" %>"></i><% end %></div><% end %></div>
+      <p class="legende">Peu de pas <i class="n0"></i><i class="n1"></i><i class="n2"></i><i class="n3"></i> Objectif atteint</p>
+    </section>
+  </div>
+<% end %>

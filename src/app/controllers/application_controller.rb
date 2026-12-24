@@ -1,8 +1,15 @@
 class ApplicationController < ActionController::Base
-  # Only allow modern browsers supporting webp images, web push, badges, import maps, CSS nesting, and CSS :has.
-  allow_browser versions: :modern
+  before_action :fermer_les_comptes_en_demo, if: :devise_controller?
+  helper_method :demo?
 
-  def after_sign_in_path_for(resource)
-		weight_entries_path # Remplacez par la page souhaitée 
-	end
+  private
+
+  def demo? = Rails.configuration.x.demo
+
+  # en démonstration, on ne demande ni adresse ni mot de passe aux visiteurs
+  def fermer_les_comptes_en_demo
+    return unless demo? && !(controller_name == "sessions" && %w[new destroy].include?(action_name))
+
+    redirect_to new_user_session_path, alert: t("demo.comptes_fermes")
+  end
 end

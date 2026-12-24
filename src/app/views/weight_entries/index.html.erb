@@ -1,43 +1,33 @@
-<div class="container mx-auto p-6">
-  <h1 class="text-4xl font-bold text-center text-blue-600 mb-6">Trackeuse de Poids</h1>
-
-  <div class="flex justify-end mb-4">
-    <%= link_to "Ajouter une nouvelle entrée", new_weight_entry_path, class: "bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded" %>
+<% content_for :title, "Carnet" %>
+<div class="titre">
+  <div><h1>Carnet</h1><p><%= pluralize_fr(@mesures.size, "mesure") %></p></div>
+  <div class="actions">
+    <%= form_with url: importer_weight_entries_path, multipart: true, class: "import" do |form| %>
+      <label class="bouton"><%= icone "upload" %>Importer un CSV<%= form.file_field :fichier, accept: ".csv,text/csv", class: "masque", "data-envoi": "" %></label>
+      <noscript><button class="bouton">Envoyer</button></noscript>
+    <% end %>
+    <%= link_to weight_entries_path(format: :csv), class: "bouton" do %><%= icone "download" %>Télécharger<% end %>
+    <%= link_to root_path, class: "bouton fort" do %><%= icone "plus" %>Noter une mesure<% end %>
   </div>
-
-  <div class="mb-4">
-    <%= line_chart @weight_entries.map { |entry| [entry.date, entry.weight] } %>
-  </div>
-
-  <div class="overflow-x-auto">
-    <table class="min-w-full bg-white shadow-md rounded-lg">
-      <thead>
-        <tr class="bg-gray-300 text-gray-600 uppercase text-sm leading-normal">
-          <th class="py-3 px-6 text-left">Date</th>
-          <th class="py-3 px-6 text-left">Poids (kg)</th>
-          <th class="py-3 px-6 text-left">Pas</th>
-          <th class="py-3 px-6 text-center">Actions</th>
-        </tr>
-      </thead>
-      <tbody class="text-gray-600 text-sm font-light">
-        <% @weight_entries.each do |entry| %>
-          <tr class="border-b border-gray-200 hover:bg-gray-100">
-            <td class="py-3 px-6 text-left"><%= entry.date %></td>
-            <td class="py-3 px-6 text-left"><%= entry.weight %></td>
-            <td class="py-3 px-6 text-left"><%= entry.steps %></td>
-            <td class="py-3 px-6 text-center flex justify-center">
-              <%= link_to "Voir", weight_entry_path(entry), class: "text-blue-500 hover:underline" %> |
-              <%= link_to "Modifier", edit_weight_entry_path(entry), class: "text-green-500 hover:underline" %> |
-              <%= button_to weight_entry_path(entry), method: :delete, 
-		        form: { data: { turbo_confirm: "Are you sure...?" } },
-				class: "text-red-500 hover:underline", title: "Delete" do
-				%>
-				Supprimer
-				<% end %>
-            </td>
+</div>
+<% if @mesures.empty? %>
+  <section class="bloc vide"><%= icone "notebook-pen" %><p>Votre carnet est vide. Notez une première mesure, ou importez un fichier CSV avec les colonnes Date, Poids, Pas et Note.</p></section>
+<% end %>
+<% @mesures.group_by { |m| m.date.beginning_of_month }.each do |mois, mesures| %>
+  <section class="bloc plein">
+    <header><h2><%= l(mois, format: "%B %Y").capitalize %></h2><small>moyenne <%= kilos(mesures.sum(&:weight) / mesures.size) %></small></header>
+    <table>
+      <thead><tr><th>Jour</th><th class="n">Poids</th><th class="n">Pas</th><th>Note</th><th></th></tr></thead>
+      <tbody>
+        <% mesures.each do |mesure| %>
+          <tr>
+            <td><%= l(mesure.date, format: "%A %-d").capitalize %></td><td class="n"><strong><%= kilos(mesure.weight) %></strong></td>
+            <td class="n"><%= mesure.steps ? number_with_delimiter(mesure.steps) : "–" %></td><td class="mot"><%= mesure.note %></td>
+            <td class="boutons"><%= link_to edit_weight_entry_path(mesure), class: "icone", "aria-label": "Modifier la mesure du #{l mesure.date, format: :long}" do %><%= icone "pencil" %><% end %>
+              <%= button_to(weight_entry_path(mesure), method: :delete, class: "icone", "aria-label": "Supprimer la mesure du #{l mesure.date, format: :long}", data: { confirmer: "Supprimer la mesure du #{l mesure.date, format: :long} ?", bouton: "Supprimer" }) { icone "trash-2" } %></td>
           </tr>
         <% end %>
       </tbody>
     </table>
-  </div>
-</div>
+  </section>
+<% end %>
