@@ -1,36 +1,44 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <title><%= content_for(:title) || "App" %></title>
-        <meta name="viewport" content="width=device-width,initial-scale=1">
-        <meta name="apple-mobile-web-app-capable" content="yes">
-        <%= csrf_meta_tags %>
-        <%= csp_meta_tag %>
-        <%= yield :head %>
-        <link rel="manifest" href="/manifest.json">
-        <link rel="icon" href="/icon.png" type="image/png">
-        <link rel="icon" href="/icon.svg" type="image/svg+xml">
-        <link rel="apple-touch-icon" href="/icon.png">
-        <%= stylesheet_link_tag "tailwind", "inter-font", "data-turbo-track": "reload" %>
-        <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
-        <%= javascript_importmap_tags %>
-    </head>
-
-    <body>
-        <% if flash[:notice] %>
-    <div class="container mx-auto p-6">  
-      <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative" role="alert">
-          <strong class="font-bold">Succès!</strong>
-          <span class="block sm:inline"><%= flash[:notice] %></span>
-        </div>
-      </div>
-    <% end %>
-
-     <% if user_signed_in? %>
-       <%= button_to "Log out", destroy_user_session_path, method: :delete, class: "bg-red-500 text-white px-4 py-2 rounded" %>
-       <% end %>
-      <main class="w-50 mx-auto mt-28 px-5">
-      <%= yield %>
-     </main>
+<html lang="fr">
+  <head>
+    <title><%= content_for(:title) || "Tableau de bord" %> | Pesée</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <%= stylesheet_link_tag "application" %>
+    <script src="/theme.js"></script>
+    <script src="/site.js" defer></script>
+  </head>
+  <% if user_signed_in? %>
+    <body class="application">
+      <aside class="lateral">
+        <%= link_to root_path, class: "marque" do %><%= render "shared/marque" %><% end %>
+        <nav aria-label="Menu principal">
+          <%= lien_menu "Tableau de bord", root_path, "layout-dashboard" %>
+          <%= lien_menu "Carnet", weight_entries_path, "notebook-pen" %>
+          <%= lien_menu "Mon compte", edit_user_registration_path, "user-round" unless demo? %>
+        </nav>
+        <div class="pied">
+          <button type="button" data-theme-bascule><%= icone "moon" %><span>Thème</span></button>
+          <%= button_to(destroy_user_session_path, method: :delete) { icone("log-out") + tag.span("Quitter") } %>
+        </div>
+      </aside>
+      <main>
+        <% if demo? %><p class="demo">Démonstration : les mesures sont inventées et votre visite est effacée après un jour.</p><% end %>
+        <%= render "shared/messages" %>
+        <%= yield %>
+      </main>
     </body>
+  <% else %>
+    <body class="public">
+      <main>
+        <section class="cote">
+          <p class="marque"><%= render "shared/marque" %></p>
+          <div><%= render "shared/messages" %><%= yield %></div>
+          <p class="note">Vos mesures ne sont visibles que par vous.</p>
+        </section>
+        <section class="paysage" aria-hidden="true"><h2>Une journée ne dit rien. Une semaine, si.</h2></section>
+      </main>
+    </body>
+  <% end %>
 </html>

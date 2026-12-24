@@ -1,0 +1,7 @@
+.git
+docs
+src/.bundle
+src/log/*
+src/tmp/*
+src/storage/*
+src/config/master.key

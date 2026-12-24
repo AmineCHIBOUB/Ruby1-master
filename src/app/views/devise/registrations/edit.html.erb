@@ -1,43 +1,21 @@
-<h2>Edit <%= resource_name.to_s.humanize %></h2>
-
-<%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
-  <%= render "devise/shared/error_messages", resource: resource %>
-
-  <div class="field">
-    <%= f.label :email %><br />
-    <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
-  </div>
-
-  <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
-    <div>Currently waiting confirmation for: <%= resource.unconfirmed_email %></div>
-  <% end %>
-
-  <div class="field">
-    <%= f.label :password %> <i>(leave blank if you don't want to change it)</i><br />
-    <%= f.password_field :password, autocomplete: "new-password" %>
-    <% if @minimum_password_length %>
-      <br />
-      <em><%= @minimum_password_length %> characters minimum</em>
-    <% end %>
-  </div>
-
-  <div class="field">
-    <%= f.label :password_confirmation %><br />
-    <%= f.password_field :password_confirmation, autocomplete: "new-password" %>
-  </div>
-
-  <div class="field">
-    <%= f.label :current_password %> <i>(we need your current password to confirm your changes)</i><br />
-    <%= f.password_field :current_password, autocomplete: "current-password" %>
-  </div>
-
-  <div class="actions">
-    <%= f.submit "Update" %>
-  </div>
+<% content_for :title, "Mon compte" %>
+<div class="titre"><div><h1>Mon compte</h1><p><%= resource.email_was %></p></div></div>
+<section class="bloc">
+<%= form_with model: resource, as: resource_name, url: registration_path(resource_name), method: :put, class: "compte" do |f| %>
+  <%= render "shared/erreurs", objet: resource %>
+  <%= f.label :email, "Adresse e-mail" %>
+  <%= f.email_field :email, autocomplete: "email", required: true %>
+  <%= f.label :password, "Nouveau mot de passe (vide pour garder l’actuel)" %>
+  <%= f.password_field :password, autocomplete: "new-password" %>
+  <%= f.label :password_confirmation, "Nouveau mot de passe une seconde fois" %>
+  <%= f.password_field :password_confirmation, autocomplete: "new-password" %>
+  <%= f.label :current_password, "Mot de passe actuel" %>
+  <%= f.password_field :current_password, autocomplete: "current-password", required: true %>
+  <%= f.button "Enregistrer", type: "submit", class: "bouton fort", name: nil %>
 <% end %>
-
-<h3>Cancel my account</h3>
-
-<div>Unhappy? <%= button_to "Cancel my account", registration_path(resource_name), data: { confirm: "Are you sure?", turbo_confirm: "Are you sure?" }, method: :delete %></div>
-
-<%= link_to "Back", :back %>
+</section>
+<section class="bloc">
+<h2>Supprimer mon compte</h2>
+<p>Votre compte et toutes vos mesures seront effacés. Vous pouvez d’abord <%= link_to "les télécharger", weight_entries_path(format: :csv) %>.</p>
+<%= button_to(registration_path(resource_name), method: :delete, class: "bouton danger", data: { confirmer: "Supprimer définitivement votre compte et vos mesures ?", bouton: "Tout supprimer" }) { "Supprimer mon compte" } %>
+</section>
