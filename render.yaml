@@ -4,11 +4,12 @@ services:
     name: pesee-demo
     runtime: docker
     plan: free
+    region: frankfurt
     healthCheckPath: /up
     envVars:
       - key: DEMO
         value: "true"
       - key: PORT
-        value: 3000
+        value: "3000"
       - key: SECRET_KEY_BASE
         generateValue: true
