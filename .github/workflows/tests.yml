@@ -2,7 +2,7 @@ name: Tests
 on: [push, pull_request]
 jobs:
   tests:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     defaults:
       run:
         working-directory: src
@@ -17,7 +17,7 @@ jobs:
       - run: bin/brakeman --no-pager
       - run: bin/rubocop
   image:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - run: docker build -t pesee .
